@@ -23,7 +23,9 @@ router.post("/file", upload.single("file"), async (req, res) => {
         return res.status(400).json({ msg: "No file uploaded", status: false });
     }
 
-    await queue.add("file-ready", JSON.stringify({ path: req.file.path }));
+    const absolutePath = path.resolve(req.file.path);
+
+    await queue.add("file-ready", JSON.stringify({ path: absolutePath }));
     return res.json({ msg: "Uploaded", status: true });
 })
 
